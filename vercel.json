@@ -1,0 +1,67 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "container"
+    },
+    "v2": {
+      "root": "apps/api/v2",
+      "framework": "nestjs"
+    },
+    "docs": {
+      "root": "apps/docs",
+      "framework": "nextjs"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "nextjs"
+    },
+    "credential-sync": {
+      "root": "example-apps/credential-sync",
+      "framework": "nextjs"
+    },
+    "app-store": {
+      "root": "packages/app-store",
+      "runtime": "node"
+    },
+    "embed-core": {
+      "root": "packages/embeds/embed-core",
+      "framework": "vite"
+    },
+    "embed-react": {
+      "root": "packages/embeds/embed-react",
+      "framework": "vite"
+    },
+    "embed-snippet": {
+      "root": "packages/embeds/embed-snippet",
+      "framework": "vite"
+    },
+    "i18n": {
+      "root": "packages/i18n",
+      "runtime": "node"
+    },
+    "atoms": {
+      "root": "packages/platform/atoms",
+      "framework": "vite"
+    },
+    "libraries": {
+      "root": "packages/platform/libraries",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/docs/(.*)",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}
